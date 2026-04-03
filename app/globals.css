@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-primary-light: #ecfdf5;
+  --color-secondary: #0ea5e9;
+  --color-secondary-hover: #0284c7;
+  --color-danger: #f43f5e;
+  --color-danger-light: #fff1f2;
+  --color-surface: #f8fafc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-surface text-slate-900 antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200 shadow-sm transition-all duration-300;
+  }
+
+  .card:hover {
+    @apply shadow-xl shadow-slate-200/50 -translate-y-1;
+  }
+
+  .btn {
+    @apply px-5 py-2.5 rounded-xl font-bold transition-all duration-200 flex items-center justify-center gap-2 active:scale-95;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover shadow-lg shadow-primary/20;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-slate-200 text-slate-700 hover:bg-slate-50;
+  }
+
+  .btn-danger {
+    @apply bg-danger-light text-danger hover:bg-danger/10 border border-danger/10;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-slate-50/30;
+  }
+
+  .surface-blur {
+    @apply bg-white/80 backdrop-blur-md border-b sticky top-0 z-50;
+  }
+
+  /* 🛠️ Base UI Components (Modal, Forms, Buttons) */
+  .modal-overlay {
+    @apply fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4;
+  }
+
+  .modal {
+    @apply bg-white rounded-3xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-100 flex flex-col max-h-[90vh];
+    animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .modal-header {
+    @apply px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50;
+  }
+
+  .modal-title {
+    @apply text-xl font-bold text-slate-800;
+  }
+
+  .modal-body {
+    @apply p-6 overflow-y-auto;
+  }
+
+  .modal-footer {
+    @apply px-6 py-5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-3;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-slate-600 hover:bg-slate-100 border-none shadow-none;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm rounded-lg;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .form-label {
+    @apply text-xs font-black uppercase tracking-widest text-slate-500;
+  }
+
+  .form-input,
+  .form-select {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-slate-700 font-medium;
+  }
+
+  .form-error {
+    @apply text-xs font-bold text-danger mt-1;
+  }
+}
+
+/* 🩺 High-Fidelity Animations */
+.animate-clinical-pop {
+  animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
 }
