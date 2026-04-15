@@ -1,13 +1,13 @@
-export function Input({ 
-  label, 
-  error, 
-  type = 'text', 
-  className = '', 
+export function Input({
+  label,
+  error,
+  type = 'text',
+  className = '',
   id,
-  ...props 
+  ...props
 }) {
   const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
-  
+
   return (
     <div className="form-group">
       {label && (

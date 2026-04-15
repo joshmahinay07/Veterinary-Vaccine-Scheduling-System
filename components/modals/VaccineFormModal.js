@@ -89,7 +89,7 @@ export default function VaccineFormModal({ isOpen, onClose, vaccine = null }) {
         <div className="form-group">
           <label className="form-label font-bold text-gray-700">Clinical Description</label>
           <textarea
-            className="form-textarea bg-gray-50 border-gray-200 focus:bg-white transition-all text-sm h-32"
+            className="form-textarea bg-surface border-theme-border focus:bg-card transition-all text-sm h-32"
             placeholder="Describe what this vaccine protects against or any special booster instructions..."
             value={formData.description}
             onChange={(e) => setFormData({ ...formData, description: e.target.value })}

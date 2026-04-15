@@ -15,7 +15,7 @@ export default function CustomerHeader({ customerName, customerId, hasPets = tru
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold mb-1">My Pets</h1>
-          <p className="text-gray-500">Overview of your furry friends and their health status.</p>
+          <p className="text-text-muted">Overview of your furry friends and their health status.</p>
         </div>
         <div className="flex gap-2">
             <Button variant="ghost" onClick={() => setIsPetOpen(true)}>Add New Pet</Button>
@@ -24,10 +24,10 @@ export default function CustomerHeader({ customerName, customerId, hasPets = tru
       </div>
 
       {!hasPets && (
-        <div className="w-full card p-16 text-center bg-white border-dashed border-2 border-slate-200 mb-16 shadow-none hover:shadow-xl transition-all duration-300">
+        <div className="w-full card p-6 lg:p-16 text-center bg-card border-dashed border-2 border-theme-border mb-16 shadow-none hover:shadow-xl transition-all duration-300">
           <div className="text-6xl mb-6 grayscale opacity-20 hover:grayscale-0 hover:opacity-100 cursor-default transition-all duration-300">👋</div>
           <h3 className="font-black text-slate-800 text-2xl mb-2 tracking-tight">Welcome to the Clinic!</h3>
-          <p className="text-slate-500 mb-8 max-w-sm mx-auto font-medium">Add your first pet profile to begin tracking their vaccines and scheduling visits.</p>
+          <p className="text-text-muted mb-8 max-w-sm mx-auto font-medium">Add your first pet profile to begin tracking their vaccines and scheduling visits.</p>
           <div className="flex justify-center">
              <button onClick={() => setIsPetOpen(true)} className="px-8 py-3 bg-primary hover:bg-primary-hover hover:-translate-y-1 transition-all duration-200 text-white rounded-2xl font-bold shadow-xl shadow-primary/20 cursor-pointer">Get Started Now</button>
           </div>

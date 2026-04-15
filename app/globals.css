@@ -1,30 +1,71 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-primary: #10b981;
-  --color-primary-hover: #059669;
-  --color-primary-light: #ecfdf5;
-  --color-secondary: #0ea5e9;
-  --color-secondary-hover: #0284c7;
-  --color-danger: #f43f5e;
-  --color-danger-light: #fff1f2;
-  --color-surface: #f8fafc;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+  
+  /* Critical Mappings for Tailwind opacity support */
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-theme-border: var(--border);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
 }
 
 @layer base {
+  :root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --primary-light: #ecfdf5;
+    --secondary: #0ea5e9;
+    --secondary-hover: #0284c7;
+    --danger: #f43f5e;
+    --danger-light: #fff1f2;
+    --surface: #f8fafc;
+    --surface-hover: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+  }
+
+  .dark {
+    --primary: #10b981;
+    --primary-hover: #34d399;
+    --primary-light: rgba(16, 185, 129, 0.15);
+    --secondary: #38bdf8;
+    --secondary-hover: #7dd3fc;
+    --danger: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.15);
+    --surface: #0f172a;
+    --surface-hover: #1e293b;
+    --card: #1e293b;
+    --border: #334155;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+  }
+
   body {
-    @apply bg-surface text-slate-900 antialiased;
+    @apply bg-surface text-text-main antialiased transition-colors duration-300;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
 
 @layer components {
   .card {
-    @apply bg-white rounded-2xl border border-slate-200 shadow-sm transition-all duration-300;
+    @apply bg-card rounded-2xl border border-theme-border shadow-sm transition-all duration-300;
   }
 
   .card:hover {
-    @apply shadow-xl shadow-slate-200/50 -translate-y-1;
+    @apply shadow-xl shadow-black/5 -translate-y-1 border-primary/20;
   }
 
   .btn {
@@ -32,41 +73,41 @@
   }
 
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-hover shadow-lg shadow-primary/20;
+    @apply bg-primary text-white hover:bg-primary-hover shadow-lg shadow-primary/20 dark:shadow-primary/10;
   }
 
   .btn-secondary {
-    @apply bg-white border border-slate-200 text-slate-700 hover:bg-slate-50;
+    @apply bg-card border border-theme-border text-text-main hover:bg-surface-hover;
   }
 
   .btn-danger {
-    @apply bg-danger-light text-danger hover:bg-danger/10 border border-danger/10;
+    @apply bg-danger-light text-danger hover:bg-danger/20 border border-danger/20;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-slate-50/30;
+    @apply w-full px-4 py-3 rounded-xl border border-theme-border text-text-main focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-surface hover:bg-surface-hover focus:bg-card;
   }
 
   .surface-blur {
-    @apply bg-white/80 backdrop-blur-md border-b sticky top-0 z-50;
+    @apply bg-card/80 backdrop-blur-md border-theme-border sticky top-0 z-50;
   }
 
   /* 🛠️ Base UI Components (Modal, Forms, Buttons) */
   .modal-overlay {
-    @apply fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4;
+    @apply fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4;
   }
 
   .modal {
-    @apply bg-white rounded-3xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-100 flex flex-col max-h-[90vh];
+    @apply bg-card rounded-3xl shadow-2xl shadow-black/20 w-full max-w-lg overflow-hidden border border-theme-border flex flex-col max-h-[90vh];
     animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
   .modal-header {
-    @apply px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50;
+    @apply px-6 py-5 border-b border-theme-border flex items-center justify-between bg-surface/50;
   }
 
   .modal-title {
-    @apply text-xl font-bold text-slate-800;
+    @apply text-xl font-bold text-text-main;
   }
 
   .modal-body {
@@ -74,11 +115,11 @@
   }
 
   .modal-footer {
-    @apply px-6 py-5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end gap-3;
+    @apply px-6 py-5 bg-surface/80 border-t border-theme-border flex items-center justify-end gap-3;
   }
 
   .btn-ghost {
-    @apply bg-transparent text-slate-600 hover:bg-slate-100 border-none shadow-none;
+    @apply bg-transparent text-text-muted hover:bg-surface hover:text-text-main border-none shadow-none;
   }
 
   .btn-sm {
@@ -90,12 +131,12 @@
   }
 
   .form-label {
-    @apply text-xs font-black uppercase tracking-widest text-slate-500;
+    @apply text-xs font-black uppercase tracking-widest text-text-muted;
   }
 
   .form-input,
   .form-select {
-    @apply w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-slate-700 font-medium;
+    @apply w-full px-4 py-3 rounded-xl border border-theme-border text-text-main focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none bg-surface/50 hover:bg-surface focus:bg-card font-medium;
   }
 
   .form-error {
@@ -125,9 +166,9 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-slate-100;
+  @apply bg-surface;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+  @apply bg-theme-border rounded-full hover:bg-text-muted transition-colors;
 }

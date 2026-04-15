@@ -161,7 +161,7 @@ export default function BookAppointmentModal({ isOpen, onClose, appointment = nu
           required
         />
 
-        <div className="grid grid-cols-2 gap-4 bg-gray-50/50 p-4 rounded-xl border-2 border-dashed border-gray-200">
+        <div className="grid grid-cols-2 gap-4 bg-surface/50 p-4 rounded-xl border-2 border-dashed border-theme-border">
            <Input 
               label="DATE OF VISIT" 
               type="date"

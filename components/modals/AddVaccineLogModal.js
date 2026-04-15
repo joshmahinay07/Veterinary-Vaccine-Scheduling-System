@@ -131,7 +131,7 @@ export default function AddVaccineLogModal({ isOpen, onClose }) {
         />
         
         {formData.next_due_date && (
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest text-center mt-2 border-t pt-4">
+            <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest text-center mt-2 border-t pt-4">
               🛡️ Booster scheduled for {new Date(formData.next_due_date).toLocaleDateString()}
             </p>
         )}

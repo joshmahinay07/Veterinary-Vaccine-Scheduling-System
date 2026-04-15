@@ -59,7 +59,7 @@ export default function SeedClinicHub() {
   }
 
   return (
-    <div className="mt-12 p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/20 text-center group hover:bg-primary/10 transition-all cursor-pointer" onClick={initializeClinic}>
+    <div className="mt-12 p-5 lg:p-10 bg-primary/5 rounded-[3rem] border-2 border-dashed border-primary/20 text-center group hover:bg-primary/10 transition-all cursor-pointer" onClick={initializeClinic}>
        <div className="text-4xl mb-4 group-hover:scale-125 transition-transform duration-500">🧪</div>
        <h3 className="text-xl font-black text-primary tracking-tight">Perform Clinical System Induction</h3>
        <p className="text-[11px] font-black text-primary/60 uppercase tracking-widest mt-2">Initialize your first Doctor, Vaccine, and Medical Record with one click.</p>

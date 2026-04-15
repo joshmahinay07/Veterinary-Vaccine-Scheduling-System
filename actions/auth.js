@@ -7,3 +7,9 @@ export async function handleLogout() {
   await supabase.auth.signOut();
   redirect("/login");
 }
+
+export async function handleCustomerLogout() {
+  const supabase = await createClient();
+  await supabase.auth.signOut();
+  redirect("/customer/login");
+}

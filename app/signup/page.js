@@ -48,7 +48,7 @@ export default function SignupPage() {
       <div className="login-card">
         <div className="login-logo">
           <div className="login-logo-icon">🐾</div>
-          <div className="login-logo-title">VetSchedule</div>
+          <div className="login-logo-title">VetCare</div>
         </div>
 
         <h1 className="login-heading">Create Admin Account</h1>

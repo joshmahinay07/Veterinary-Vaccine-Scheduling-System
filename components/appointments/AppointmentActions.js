@@ -76,7 +76,7 @@ export default function AppointmentActions({ id, isActive, isDeleted, appointmen
       <button 
         onClick={handleArchive}
         disabled={loading}
-        className="text-[10px] font-extrabold text-gray-400 hover:text-danger transition-all underline decoration-dashed underline-offset-4 uppercase tracking-tighter"
+        className="text-[10px] font-extrabold text-text-muted hover:text-danger transition-all underline decoration-dashed underline-offset-4 uppercase tracking-tighter"
       >
         Archive
       </button>

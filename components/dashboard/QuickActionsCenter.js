@@ -11,9 +11,9 @@ export default function QuickActionsCenter() {
   const closeModal = () => setModal(null);
 
   return (
-    <div className="card bg-white h-fit shadow-sm border border-gray-100">
-      <div className="card-header border-b px-6 py-4">
-        <h3 className="card-title font-bold text-gray-800">Quick Actions Center</h3>
+    <div className="card bg-card h-fit shadow-sm border border-theme-border">
+      <div className="card-header border-b border-theme-border px-6 py-4">
+        <h3 className="card-title font-bold text-text-main">Quick Actions Center</h3>
       </div>
       <div className="card-body p-6 flex flex-col gap-3">
         <button 
@@ -26,14 +26,14 @@ export default function QuickActionsCenter() {
         
         <button 
           onClick={() => setModal('customer')}
-          className="btn btn-ghost w-full text-left flex items-center justify-between border border-gray-100 hover:border-primary/20"
+          className="btn btn-ghost w-full text-left flex items-center justify-between border border-theme-border hover:border-primary/20"
         >
           <span className="flex items-center"><span className="mr-3 text-lg">👤</span> Register Customer</span>
         </button>
         
         <button 
           onClick={() => setModal('vaccine')}
-          className="btn btn-ghost w-full text-left flex items-center justify-between border border-gray-100 hover:border-primary/20"
+          className="btn btn-ghost w-full text-left flex items-center justify-between border border-theme-border hover:border-primary/20"
         >
           <span className="flex items-center"><span className="mr-3 text-lg">💉</span> Add Vaccine Log</span>
         </button>

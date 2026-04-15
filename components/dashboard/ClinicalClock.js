@@ -14,8 +14,8 @@ export default function ClinicalClock() {
 
     return (
         <div className="flex flex-col items-end">
-            <div className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-1">Clinic Local Time</div>
-            <div className="text-3xl font-black text-gray-900 tracking-tighter tabular-nums drop-shadow-sm font-mono">
+            <div className="text-[10px] font-bold text-text-muted uppercase tracking-[0.2em] mb-1">Clinic Local Time</div>
+            <div className="text-3xl font-black text-text-main tracking-tighter tabular-nums drop-shadow-sm font-mono">
                 {time || "--:--:--"}
             </div>
         </div>

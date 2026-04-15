@@ -46,7 +46,7 @@ export default function CustomerSignupPage() {
       <div className="login-card">
         <div className="login-logo">
           <div className="login-logo-icon">🐾</div>
-          <div className="login-logo-title">PetOwner Portal</div>
+          <div className="login-logo-title">VetCare Portal</div>
         </div>
 
         <h1 className="login-heading">Register Your Pet</h1>

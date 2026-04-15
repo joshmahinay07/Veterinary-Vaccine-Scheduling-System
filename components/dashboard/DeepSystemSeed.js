@@ -38,12 +38,12 @@ export default function DeepSystemSeed() {
   }
 
   return (
-    <div className="card bg-primary text-white p-12 rounded-[4rem] shadow-2xl shadow-primary/30 flex flex-col items-center text-center group hover:scale-[1.02] transition-all duration-500 overflow-hidden relative">
+    <div className="card bg-primary text-white p-6 lg:p-12 rounded-[4rem] shadow-2xl shadow-primary/30 flex flex-col items-center text-center group hover:scale-[1.02] transition-all duration-500 overflow-hidden relative">
         {/* ANIMATED DECOR */}
-        <div className="absolute top-0 right-0 p-10 opacity-10 text-[180px] pointer-events-none group-hover:rotate-12 transition-transform duration-700">🩺</div>
+        <div className="absolute top-0 right-0 p-5 lg:p-10 opacity-10 text-[180px] pointer-events-none group-hover:rotate-12 transition-transform duration-700">🩺</div>
         
         <div className="relative z-10">
-            <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center text-4xl mb-8 backdrop-blur-md mx-auto">🚀</div>
+            <div className="w-20 h-20 bg-card/20 rounded-3xl flex items-center justify-center text-4xl mb-8 backdrop-blur-md mx-auto">🚀</div>
             <h2 className="text-3xl font-black tracking-tighter mb-4">Initialize Clinic Workforce</h2>
             <p className="text-sm font-medium text-white/70 max-w-xs mx-auto leading-relaxed mb-10">
                Staff your clinic with its first professional roster and core medical inventory to activate all booking features.
@@ -51,7 +51,7 @@ export default function DeepSystemSeed() {
             <Button 
                 onClick={handleInduction}
                 loading={loading}
-                className="bg-white text-primary hover:bg-gray-50 border-none px-12 h-16 rounded-[2rem] font-black text-[12px] uppercase tracking-[0.2em] shadow-xl shadow-black/10"
+                className="bg-card text-primary hover:bg-surface border-none px-12 h-16 rounded-[2rem] font-black text-[12px] uppercase tracking-[0.2em] shadow-xl shadow-black/10"
             >
                 Staff My Clinic Now
             </Button>

@@ -14,9 +14,9 @@ export default async function AdminLayout({ children }) {
   const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "User";
 
   return (
-    <div className="flex h-screen bg-slate-50 overflow-hidden">
+    <div className="flex h-screen bg-surface overflow-hidden">
       <AdminSidebar role={role} userName={name} userEmail={user.email} />
-      <main className="flex-1 overflow-y-auto w-full relative pb-20">
+      <main className="flex-1 overflow-y-auto w-full min-w-0 relative pb-20">
         <div className="h-full min-h-screen">
           {children}
         </div>

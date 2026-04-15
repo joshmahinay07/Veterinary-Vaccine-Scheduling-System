@@ -28,11 +28,11 @@ export default async function ArchiveCenter() {
   return (
     <div className="max-w-7xl mx-auto pb-20 px-8">
       <div className="mb-12">
-        <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight flex items-center gap-3">
-          <span className="w-12 h-12 bg-gray-100 rounded-2xl flex items-center justify-center text-2xl">♻️</span>
+        <h1 className="text-4xl font-extrabold text-text-main tracking-tight flex items-center gap-3">
+          <span className="w-12 h-12 bg-surface-hover rounded-2xl flex items-center justify-center text-2xl">♻️</span>
           Recycle Bin
         </h1>
-        <p className="text-gray-500 font-medium mt-2">Clinical vault for records pending permanent deletion.</p>
+        <p className="text-text-muted font-medium mt-2">Clinical vault for records pending permanent deletion.</p>
       </div>
 
       <div className="space-y-24">
@@ -42,9 +42,9 @@ export default async function ArchiveCenter() {
             <SectionHeader title="Clients" icon="👤" count={clients.length} />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {clients.map(c => (
-                <div key={c.customer_id} className="card bg-gray-50/50 p-6 border-2 border-dashed border-gray-200 rounded-2xl group transition-all hover:bg-white hover:border-danger/30">
-                  <div className="font-extrabold text-gray-400">{c.name}</div>
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                <div key={c.customer_id} className="card bg-surface/50 p-6 border-2 border-dashed border-theme-border rounded-2xl group transition-all hover:bg-card hover:border-danger/30">
+                  <div className="font-extrabold text-text-muted">{c.name}</div>
+                  <div className="mt-6 pt-4 border-t border-theme-border flex justify-end">
                     <CustomerActions id={c.customer_id} isDeleted={true} />
                   </div>
                 </div>
@@ -59,10 +59,10 @@ export default async function ArchiveCenter() {
             <SectionHeader title="Patients" icon="🐾" count={pets.length} />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {pets.map(p => (
-                <div key={p.pet_id} className="card bg-gray-50/50 p-6 border-2 border-dashed border-gray-200 rounded-2xl group transition-all hover:bg-white hover:border-danger/30">
-                  <div className="font-extrabold text-gray-400">{p.name}</div>
+                <div key={p.pet_id} className="card bg-surface/50 p-6 border-2 border-dashed border-theme-border rounded-2xl group transition-all hover:bg-card hover:border-danger/30">
+                  <div className="font-extrabold text-text-muted">{p.name}</div>
                   <div className="text-[10px] text-gray-300 font-bold uppercase tracking-widest mt-1">Owner: {p.customers?.name}</div>
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                  <div className="mt-6 pt-4 border-t border-theme-border flex justify-end">
                     <PetActions id={p.pet_id} isDeleted={true} />
                   </div>
                 </div>
@@ -77,12 +77,12 @@ export default async function ArchiveCenter() {
             <SectionHeader title="Appointments" icon="🗓️" count={appointments.length} />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {appointments.map(a => (
-                <div key={a.appointment_id} className="card bg-gray-50/50 p-6 border-2 border-dashed border-gray-200 rounded-2xl group transition-all hover:bg-white hover:border-danger/30">
-                  <div className="font-extrabold text-gray-400 italic">{a.pets?.name} (Visit)</div>
+                <div key={a.appointment_id} className="card bg-surface/50 p-6 border-2 border-dashed border-theme-border rounded-2xl group transition-all hover:bg-card hover:border-danger/30">
+                  <div className="font-extrabold text-text-muted italic">{a.pets?.name} (Visit)</div>
                   <div className="text-[10px] text-gray-300 font-bold uppercase tracking-widest mt-1">
                       {new Date(a.appointment_date).toLocaleDateString()}
                   </div>
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                  <div className="mt-6 pt-4 border-t border-theme-border flex justify-end">
                     <AppointmentActions id={a.appointment_id} isDeleted={true} />
                   </div>
                 </div>
@@ -97,9 +97,9 @@ export default async function ArchiveCenter() {
             <SectionHeader title="Pharmacy Inventory" icon="💊" count={vaccines.length} />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {vaccines.map(v => (
-                <div key={v.vaccine_id} className="card bg-gray-50/50 p-6 border-2 border-dashed border-gray-200 rounded-2xl group transition-all hover:bg-white hover:border-danger/30">
-                  <div className="font-extrabold text-gray-400">{v.name}</div>
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                <div key={v.vaccine_id} className="card bg-surface/50 p-6 border-2 border-dashed border-theme-border rounded-2xl group transition-all hover:bg-card hover:border-danger/30">
+                  <div className="font-extrabold text-text-muted">{v.name}</div>
+                  <div className="mt-6 pt-4 border-t border-theme-border flex justify-end">
                     <VaccineActions id={v.vaccine_id} isDeleted={true} />
                   </div>
                 </div>
@@ -114,9 +114,9 @@ export default async function ArchiveCenter() {
             <SectionHeader title="Clinical Personnel" icon="🩺" count={vets.length} />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {vets.map(v => (
-                <div key={v.veterinarian_id} className="card bg-gray-50/50 p-6 border-2 border-dashed border-gray-200 rounded-2xl group transition-all hover:bg-white hover:border-danger/30">
-                  <div className="font-extrabold text-gray-400">{v.name} &bull; {v.role}</div>
-                  <div className="mt-6 pt-4 border-t border-gray-100 flex justify-end">
+                <div key={v.veterinarian_id} className="card bg-surface/50 p-6 border-2 border-dashed border-theme-border rounded-2xl group transition-all hover:bg-card hover:border-danger/30">
+                  <div className="font-extrabold text-text-muted">{v.name} &bull; {v.role}</div>
+                  <div className="mt-6 pt-4 border-t border-theme-border flex justify-end">
                     <AvailabilityActions id={v.veterinarian_id} isDeleted={true} />
                   </div>
                 </div>
@@ -130,7 +130,7 @@ export default async function ArchiveCenter() {
           <div className="text-center py-40">
             <div className="text-6xl mb-6 grayscale opacity-10">♻️</div>
             <h3 className="text-2xl font-extrabold text-gray-300 tracking-tight">Recycle Bin is empty</h3>
-            <p className="text-gray-400 font-medium mt-2">Any clinical records you delete will appear here for 30 days before being erased.</p>
+            <p className="text-text-muted font-medium mt-2">Any clinical records you delete will appear here for 30 days before being erased.</p>
           </div>
         )}
       </div>

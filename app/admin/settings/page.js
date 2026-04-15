@@ -18,10 +18,10 @@ export default async function SettingsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
         
         {/* Clinic Info */}
-        <div className="card bg-white p-6 shadow-sm border">
+        <div className="card bg-card p-6 shadow-sm border">
            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">🏥 Clinic Identity</h3>
            <div className="flex flex-col gap-4">
-              <Input label="Clinic Name" placeholder="e.g. Happy Paws Veterinary Clinic" defaultValue="VetSchedule" />
+              <Input label="Clinic Name" placeholder="e.g. Happy Paws Veterinary Clinic" defaultValue="VetCare" />
               <Input label="Contact Email" placeholder="clinic@example.com" />
               <Input label="Phone Number" placeholder="+1 (555) 000-0000" />
               <div className="form-group">
@@ -32,7 +32,7 @@ export default async function SettingsPage() {
         </div>
 
         {/* Operating Hours */}
-        <div className="card bg-white p-6 shadow-sm border h-fit">
+        <div className="card bg-card p-6 shadow-sm border h-fit">
            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">🕐 Operating & Scheduling</h3>
            <div className="flex flex-col gap-4">
               <div className="grid grid-cols-2 gap-4">
@@ -60,27 +60,27 @@ export default async function SettingsPage() {
         </div>
 
         {/* Notification Defaults */}
-        <div className="card bg-white p-6 shadow-sm border border-l-4 border-l-info">
+        <div className="card bg-card p-6 shadow-sm border border-l-4 border-l-info">
            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">📧 Notification Defaults</h3>
            <p className="text-xs text-muted mb-4">Set up when owners receive automatic vaccine reminders.</p>
            <div className="flex flex-col gap-3">
-              <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-3 rounded-lg">
                  <span className="text-sm font-medium">Email Reminders</span>
                  <span className="text-xs font-bold text-success bg-success-light px-2 py-1 rounded">Enabled</span>
               </div>
-              <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-3 rounded-lg">
                  <span className="text-sm font-medium">30-Day Lead Time</span>
                  <input type="checkbox" defaultChecked />
               </div>
-              <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface p-3 rounded-lg">
                  <span className="text-sm font-medium">SMS Notifications (Add-on)</span>
-                 <span className="text-xs font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded">Upgrade</span>
+                 <span className="text-xs font-bold text-text-muted bg-surface-hover px-2 py-1 rounded">Upgrade</span>
               </div>
            </div>
         </div>
 
         {/* Security & Backup */}
-        <div className="card bg-gray-50 p-6 border-2 border-dashed flex flex-col items-center justify-center text-center">
+        <div className="card bg-surface p-6 border-2 border-dashed flex flex-col items-center justify-center text-center">
             <div className="text-3xl mb-2">🛡️</div>
             <h3 className="font-bold">Security & Data</h3>
             <p className="text-xs text-muted mb-4">Export clinic data or manage global permissions.</p>

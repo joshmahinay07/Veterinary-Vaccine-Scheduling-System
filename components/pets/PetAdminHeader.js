@@ -7,13 +7,13 @@ export default function PetAdminHeader() {
   const [showAdd, setShowAdd] = useState(false);
 
   return (
-    <div className="page-header mb-8 bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
+    <div className="page-header mb-8 bg-card p-6 rounded-2xl shadow-sm border border-theme-border flex flex-col lg:flex-row lg:items-center justify-between gap-6">
       <div className="page-header-left">
-        <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-3">
+        <h1 className="text-3xl font-extrabold text-text-main tracking-tight flex items-center gap-3">
           <span className="text-primary bg-primary-light/30 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl">🐾</span>
           Clinic Patients
         </h1>
-        <p className="text-gray-500 font-medium text-sm mt-1 ml-15">Manage your clinic patients and their medical associations.</p>
+        <p className="text-text-muted font-medium text-sm mt-1 ml-15">Manage your clinic patients and their medical associations.</p>
       </div>
       <div className="flex gap-4">
         <Button 

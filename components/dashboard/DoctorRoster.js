@@ -10,13 +10,13 @@ export default function DoctorRoster({ doctors }) {
         doctors.map((doctor) => {
           const isDoctor = doctor.role === 'Doctor';
           return (
-            <div key={doctor.veterinarian_id} className="flex items-center justify-between p-4 bg-gray-50/50 rounded-2xl hover:bg-white hover:shadow-md transition-all group">
+            <div key={doctor.veterinarian_id} className="flex items-center justify-between p-4 bg-surface/50 rounded-2xl hover:bg-card hover:shadow-md transition-all group">
               <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-sm ${isDoctor ? 'bg-primary-light/30 text-primary' : 'bg-gray-100 text-gray-400'}`}>
+                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shadow-sm ${isDoctor ? 'bg-primary-light/30 text-primary' : 'bg-surface-hover text-text-muted'}`}>
                   {isDoctor ? '🩺' : '📋'}
                 </div>
                 <div>
-                   <div className="font-extrabold text-gray-900 group-hover:text-primary transition-colors text-sm">
+                   <div className="font-extrabold text-text-main group-hover:text-primary transition-colors text-sm">
                       {isDoctor ? 'Dr. ' : ''}{doctor.name}
                    </div>
                    <Badge variant={isDoctor ? "active" : "inactive"} className="text-[8px] font-extrabold uppercase px-2 py-0.5 mt-1 border-none tracking-widest opacity-70">
@@ -24,7 +24,7 @@ export default function DoctorRoster({ doctors }) {
                    </Badge>
                 </div>
               </div>
-              <div className="text-[9px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2">
+              <div className="text-[9px] font-bold text-text-muted uppercase tracking-widest flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full shadow-[0_0_8px_rgba(34,197,94,0.4)]" />
                  Active
               </div>

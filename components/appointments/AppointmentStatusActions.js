@@ -10,7 +10,7 @@ export default function AppointmentStatusActions({ id, status }) {
   const statuses = [
     { label: 'Scheduled', icon: '🔵', color: 'bg-blue-50 text-blue-600 border-blue-200 hover:bg-blue-100 shadow-sm' },
     { label: 'On Going', icon: '🟢', color: 'bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-100 shadow-sm' },
-    { label: 'Done', icon: '⚪', color: 'bg-gray-50 text-gray-400 border-gray-200 hover:bg-gray-100' },
+    { label: 'Done', icon: '⚪', color: 'bg-surface text-text-muted border-theme-border hover:bg-surface-hover' },
     { label: 'Cancelled', icon: '🔴', color: 'bg-red-50 text-red-500 border-red-100 hover:bg-red-100' }
   ];
 
@@ -51,7 +51,7 @@ export default function AppointmentStatusActions({ id, status }) {
             onClick={() => setIsOpen(false)} 
           />
           <div 
-            className="absolute right-0 top-full mt-3 w-56 bg-white rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 p-2 z-[10001] animate-in fade-in slide-in-from-top-4 duration-300 origin-top-right"
+            className="absolute right-0 top-full mt-3 w-56 bg-card rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-theme-border p-2 z-[10001] animate-in fade-in slide-in-from-top-4 duration-300 origin-top-right"
           >
              <div className="text-[10px] font-black text-gray-300 px-4 py-3 uppercase tracking-[0.2em] mb-1">Clinic Progress Hub</div>
              <div className="space-y-1">
@@ -59,7 +59,7 @@ export default function AppointmentStatusActions({ id, status }) {
                   <button
                     key={s.label}
                     onClick={() => handleStatusChange(s.label)}
-                    className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[12px] font-extrabold transition-all group ${s.label === status ? 'bg-primary-light/10 text-primary' : 'text-gray-500 hover:bg-gray-50'}`}
+                    className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-[12px] font-extrabold transition-all group ${s.label === status ? 'bg-primary-light/10 text-primary' : 'text-text-muted hover:bg-surface'}`}
                   >
                     <span className="flex items-center gap-4">
                       <span className="text-sm group-hover:scale-125 transition-transform">{s.icon}</span>

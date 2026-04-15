@@ -80,7 +80,7 @@ export default function EditAvailabilityModal({ isOpen, onClose, vet, currentAva
     >
       <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto px-1">
         {DAYS.map((day, i) => (
-          <div key={day} className={`grid grid-cols-5 gap-3 items-center p-4 rounded-xl border transition-all ${shifts[i].is_available ? 'bg-white border-gray-100 shadow-sm' : 'bg-gray-50 border-dashed border-gray-200 opacity-60 grayscale'}`}>
+          <div key={day} className={`grid grid-cols-5 gap-3 items-center p-4 rounded-xl border transition-all ${shifts[i].is_available ? 'bg-card border-theme-border shadow-sm' : 'bg-surface border-dashed border-theme-border opacity-60 grayscale'}`}>
             <div className="col-span-1">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input 
@@ -89,7 +89,7 @@ export default function EditAvailabilityModal({ isOpen, onClose, vet, currentAva
                   onChange={(e) => updateShift(i, 'is_available', e.target.checked)}
                   className="w-4 h-4 rounded text-primary"
                 />
-                <span className={`text-sm font-extrabold ${shifts[i].is_available ? 'text-gray-900' : 'text-gray-400'}`}>{day}</span>
+                <span className={`text-sm font-extrabold ${shifts[i].is_available ? 'text-text-main' : 'text-text-muted'}`}>{day}</span>
               </label>
             </div>
             
@@ -125,7 +125,7 @@ export default function EditAvailabilityModal({ isOpen, onClose, vet, currentAva
 
             <div className="col-span-1 text-center">
                {!shifts[i].is_available && (
-                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Marked OFF</span>
+                   <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest">Marked OFF</span>
                )}
             </div>
           </div>

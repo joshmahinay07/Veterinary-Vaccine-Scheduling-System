@@ -12,7 +12,7 @@ export default async function VeterinariansPage() {
     .order('name', { ascending: true });
 
   return (
-    <div>
+    <div className="w-full pb-40 pt-20 lg:pt-8 px-6 lg:px-16">
       <div className="page-header">
         <div className="page-header-left">
           <h1>Clinic Veterinarians</h1>
